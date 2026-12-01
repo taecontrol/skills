@@ -14,7 +14,7 @@ What must outlive the spec goes into the change: rationale goes into an ADR thro
 
 ## 2. Prove each example
 
-Show each example holds on the spec's real target, with the project's verification method: drive the running product, by hand or with throwaway scripts kept outside version control, and record the commands you ran, what you observed, and captures. An example that reading settles, such as a command chain, names the lines read. A server you start runs in its own background process with a time limit, so a hung run fails instead of waiting. Done when every example has its evidence and the project's gates pass.
+Show each example holds on the spec's real target, with the project's verification method: drive the running product through its browser, device, or CLI tools, or with throwaway scripts kept outside version control, and record the commands, observations, and visual proof a person can check without running the app (a short video for any interaction or motion, before and after for a fix; a screenshot for static layout). An example that reading settles, such as a command chain, names the lines read. A server you start runs in its own background process with a time limit, so a hung run fails instead of waiting. Done when every example has its evidence and the project's gates pass.
 
 ## Decisions
 

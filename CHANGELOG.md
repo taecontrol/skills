@@ -2,6 +2,14 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `5.1.0`:
+  - `strategic-programming` judges every candidate piece and fix by probability, impact, and cost together, taking the product's current stage into account (such as pre-production).
+  - `refine` and `deliver` apply that filter across reviews and cause grouping so low-probability, cosmetic, self-healing, or unobserved issues stay out of blockers and questions. The orchestrator owns technical decisions and approves protection tests on its own, asking the human only for agreed behavior/scope changes, overrides of explicit human decisions, or one-way doors. Documentation wording tweaks and approved protection tests no longer trigger new `refine` rounds.
+  - `deliver`, `prototype`, `pr-description` (beta), and `pr-review` (beta) require a short video of the real flow for user-facing interactions and motion (re-recorded on the final commit after `refine` fixes), with a PR description placeholder and file handoff when CLI/MCP cannot upload binary media. `prototype` also starts with rough visual bases when direction is still open and keeps art explorations visible with judge notes.
+  - `pr-review` (beta) delivers a plain-language human summary first, skips pre-production rollout overlap and deprecated docs, and writes author-facing PR comments in plain product terms without line numbers, internal symbols, proposed fixes, opinions, or throwaway test offers.
+  - `shape` keeps verification owned by agents, recording missing real-platform environments as known limits instead of assigning manual QA to the human.
+  - `walkthrough` adds mobile responsive CSS to its template and checks phone width (390x844) beside desktop.
+  - `issue` (beta) leaves out volatile code details (file paths, line numbers, internal symbols, translation keys, commit SHAs) and unnecessary people or role attributions, and its verifier cuts them instead of asking for them.
 - `5.0.1`: `evals/` reports correctness as confirmed bugs and hidden checks, without a judge's score, which did not drop even for critical bugs that judge reported. A bug that only input beyond what the spec or a person using the product reaches can trigger is minor. Proof judges rate the evidence against anchors, and the verifier confirms false claims, including evidence that does not show what it says happened; a confirmed one caps proof at 4.
 - `5.0.0`:
   - `deliver`'s builder writes no tests. It proves each example on the running product with the project's verification method, and an example that reading settles names the lines read. `refine`'s reviewers lose the Tests and Mutations lenses and review the product, and its fixers show each fix on the product and re-check the examples it touched.

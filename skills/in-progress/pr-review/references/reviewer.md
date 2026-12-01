@@ -17,16 +17,16 @@ The diff, the code it newly reaches, every caller and consumer of a name, value,
 
 Attack every link of every guarantee: how it can be missing, wrong, forged by an input someone else controls, or stale, and whether whoever acts then fails closed. Your area's lenses are ways to break a link, and a way no lens names counts as well.
 
-Run the product as its agent instructions say, and use it as the people who depend on it do. Prove a suspect in the running product or in a test whenever you can; reason it out from the code only when no run can reach it, and say so.
+Run the product as its agent instructions say, and use it as the people who depend on it do. Prove any visual or interactive UI suspect on the running app with a short video (or screenshot when static), and other suspects in a run or test whenever you can; reason from the code only when no run reaches it, and say so.
 
 **Decisions first.** Before you report a choice, look for it among the decisions in the context and in their sources. A recorded decision is the author's to make: report it only when the code or the product contradicts what the decision assumes, and name that assumption. A choice with no record that would be fine had the author meant it is a question for the author.
 
 ## Each suspect
 
-A suspect needs a concrete scenario reachable from input the product accepts or from how it runs, or a mutation that stayed green. Write each one in these parts:
+A suspect needs a concrete scenario reachable from input the product accepts at its current stage, or a mutation that stayed green. Write each one in these parts:
 
-1. **What breaks:** the guarantee, claim, example, or rule it breaks; the steps from a fresh start; what you observed; and the evidence, such as a command and its output or a screenshot's path.
-2. **How often:** how often it happens in the product's ordinary use, or else which acts must coincide, by whom, and within what window.
+1. **What breaks:** the guarantee, claim, example, or rule it breaks; the steps from a fresh start; what you observed; and the evidence (a video or screenshot path for UI bugs, or a command and its output).
+2. **Probability and impact:** how often it happens in ordinary use at the product's current stage (or which acts must coincide, by whom, and within what window), and its real harm to users, data, or the codebase.
 3. **Cause:** the choice in the change that produces it, such as a module, a data flow, a read or write, or a design decision, at `file:line`. Name the choice, not the symptom. When the cause is a case that neither the spec nor the description decided, name that case.
 4. **Question,** when the suspect depends on a decision you could not find.
 
