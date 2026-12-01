@@ -50,7 +50,7 @@ Done when the report is written.
 
 ## 5. Deliver
 
-Give the user the report as written, and remove the disposable checkout.
+Lead with a plain-language summary (`writing-for-people`) of the real concerns and their proof (showing videos or screenshots directly for UI issues), alongside the full report, and remove the disposable checkout.
 
 ## Re-review
 
@@ -61,8 +61,8 @@ When a human review arrives after this one, compare them. A concern it raised th
 ## Boundaries
 
 - The review is read-only: the reviewed branch and its pull request stay as they are.
-- Post the report only when the user asks, as a comment review in the project's language, with the items the user picks. Approval and change requests belong to a person.
+- Post comments only when the user asks, in the project's language, with the items the user picks. Write author-facing comments in plain product terms for a teammate who will investigate with their own agent: state only the observable problem and its proof (or a video placeholder for the user to drop in), leaving code details, opinions, and fixes to them. Approval and change requests belong to a person.
 
 ## Done
 
-The context holds the decisions, gates, guarantees, claims, and map; every area that the change reaches was reviewed, or on a re-review what changed since; the confirming agent wrote the report; the user has it as written; and the checkout is removed.
+The context holds the decisions, gates, guarantees, claims, and map; every area that the change reaches was reviewed, or on a re-review what changed since; the confirming agent wrote the report; the user has the plain-language summary with visual proof and the full report; and the checkout is removed.

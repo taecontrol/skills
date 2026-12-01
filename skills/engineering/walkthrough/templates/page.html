@@ -266,6 +266,50 @@ table.ss tbody th{font:600 14px var(--cond);background:var(--tint)}
 .pop p{font-size:14.5px;margin:0 0 9px}
 .pop ul{font-size:14px;margin:0 0 9px}
 .pop .lbl{margin:12px 0 3px}
+
+/* Mobile and narrow screens */
+@media (max-width:860px){
+  :root{--cvh:340px}
+  .wrap{padding:0 14px 32px;overflow-x:clip}
+  .top h1{font-size:22px}
+  .tabbar{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar button{flex:none;padding:8px 12px;font-size:15.5px;white-space:nowrap}
+  .view.story.on{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static}
+  .rail .keys{display:none}
+  .chap h2{font-size:26px}
+  .tiles,.cards,.flow,.tl,.opts{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  .flow>div{margin-right:0;margin-bottom:18px}
+  .flow>div:last-child{margin-bottom:0}
+  .flow>div::after{right:auto;left:50%;top:auto;bottom:-16px;margin-top:0;margin-left:-8px;border:8px solid transparent;border-top:10px solid var(--ink);border-left-color:transparent}
+  .tl{border-top:0;border-left:3px solid var(--ink);margin:10px 0 10px 6px;padding-left:14px}
+  .tl>div{padding:0 0 12px 0}
+  .tl>div::before{top:3px;left:-22px}
+  .claims,.cards2,.cards3,.next{grid-template-columns:minmax(0,1fr)}
+  .next button[disabled]{display:none}
+  .claims>div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .claims .ids{max-width:none;justify-content:flex-start}
+  .cols2{columns:1}
+  .ba,.pt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ba .h:first-child,.pt .h:first-child{display:none}
+  .ba .rh,.pt .rh{grid-column:1 / -1;background:var(--tint);border-left:0}
+  .ba .rh+div,.pt .rh+div{border-left:0}
+  .pt .wide{grid-column:1 / -1;border-left:0}
+  .fork{padding-left:16px}
+  .fork .fq{margin-left:-16px}
+  .fork .hd{display:none}
+  .fork .r{grid-template-columns:minmax(0,1fr)}
+  .fork .r::before,.fork .r:not(:last-child)::after{left:-12px}
+  .fork .r::before{width:10px}
+  .fork .r>div{border-left:0;border-top:1px solid var(--rule)}
+  .fork .r>div:first-child{border-top:0}
+  .open.line{flex-direction:column;gap:4px}
+  .vhead input{width:100%}
+  .band .row{flex-wrap:wrap}
+  table.t{display:block;overflow-x:auto;max-width:100%}
+  .pop{left:12px;right:12px;width:auto;top:56px;max-height:calc(100vh - 72px)}
+}
 </style>
 </head>
 <body>

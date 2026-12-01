@@ -1,6 +1,6 @@
 # Choose the protection tests
 
-A change works and its review rounds are done. Now it needs the few tests that will protect it from later changes. You propose them; the human approves the list; a fixer writes them. You change no code and commit nothing.
+A change works and its review rounds are done. Now it needs the few tests that will protect it from later changes. You propose them; the orchestrator approves the list; a fixer writes them. You change no code and commit nothing.
 
 - **Worktree:** `<worktree>`. The change is `<range>`.
 - **Spec:** `<spec>`, or the request when there is none.

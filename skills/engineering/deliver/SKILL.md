@@ -23,15 +23,15 @@ Run `refine` yourself on the range, with the spec and the builder's report. Its 
 
 ## 3. Ship
 
-Run `ship` once `refine` finishes. When a production change is needed after `refine` finishes, such as a fix for a CI check or one the human asks for, treat the failure or the request as a finding: it goes through `refine`'s Causes, Decide, Fix, and Protect steps, and the fix gets a review of its own before the pull request is ready.
+Run `ship` once `refine` finishes. When a production behavior change is needed after `refine` finishes, such as a fix for a CI check or one the human asks for, treat it as a finding through `refine`'s Causes, Decide, Fix, and Protect steps, and review the fix before the pull request is ready.
 
 ## Questions
 
-Questions reach the human from the builder's stops and from `refine`'s scope decisions. The human is usually in the conversation, so ask, and keep the work that does not depend on the answer going meanwhile. Put each question so they can answer it without opening the spec: the behavior at stake in plain words, the options, and the recommendation. When the human said to run unattended, each question becomes a decision left for them, which stays unbuilt and goes in the report. Write every text a person reads with `writing-for-people`.
+Questions reach the human from the builder's stops and from `refine`'s human decisions; resolve technical choices yourself by `strategic-programming`'s live test. Keep independent work going meanwhile. Put each question so they can answer it without opening the spec: the behavior at stake in plain words, the options, and the recommendation. When the human said to run unattended, each human decision stays unbuilt and goes in the report. Write every text a person reads with `writing-for-people`.
 
 ## Report
 
-End with a report to the human, in their language, in your final message rather than the pull request: the pull request and its check state, how each example is proven, every deviation from the spec with its reason, the decisions the agents made on their own, each question with its answer or left open, and `refine`'s report.
+End with a report to the human, in their language, in your final message rather than the pull request: the pull request and its check state, how each example is proven (showing final videos or screenshots directly), every deviation from the spec with its reason, the decisions you and the agents made on your own, each question with its answer or left open, and `refine`'s report.
 
 ## Done
 
