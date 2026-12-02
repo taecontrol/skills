@@ -15,7 +15,7 @@ Collect what the diff cannot show:
 
 - **Alternatives.** The options considered, and why each was set aside. When the work left no record of them, weigh them now and list them as inferences.
 - **Cause**, for a fix: what made the failure happen, which change introduced it (`git log -S`, `git blame`), and whether the fix closes the cause or only this instance.
-- **Evidence.** Whatever shows the change working on its final state: before-and-after screenshots or a video, a real run's output, performance numbers, or the strategy that proves a refactor kept its behavior.
+- **Evidence.** What proves the change works on its final state, in the form step 2's fourth question names.
 
 Keep a **claims list**: each fact you may state, with its source.
 
@@ -38,7 +38,7 @@ The description answers the decider's questions, in the order they ask them. The
 1. **What you understood.** The problem or goal as you understood it, who it affects, and the issue it closes, summarized so the decider need not open it. State the goal, not the work done for it.
 2. **The solution.** What changes for users, operators, or the rest of the system, in a few lines, with before and after. Add anything someone must do, such as a migration, and what merging sets off, such as a deploy. Link to where the full design lives instead of restating it.
 3. **Why this solution.** The alternatives and why each was set aside, the known costs and limits with numbers where they exist, and for a fix, the cause and where it came from. This is what shows the decider that you looked for the best solution.
-4. **Evidence it works.** Show the change working the way the decider would see it: a short video for any user interaction or motion, screenshots for static layout, or a strategy in a sentence or two. When your tool cannot upload binary media to the host, place a clear placeholder in the description and hand the final file path to the human. Name material verification gaps and why. Checks that passed get one line after that evidence; CI shows each one's result. A failing check outside the change gets one line that says where else it fails. Long output goes in a collapsed `<details>` block, with the decisive lines outside it.
+4. **Evidence it works.** For each outcome the decider cares about, show the **distinguishing** observation from the final state, one that would look different had the change failed. Behavior behind the screen shows in the decisive lines of a run, and a state on screen in a screenshot. Motion or a sequence of screens takes one video of a full run, with the time each example appears. A refactor shows the strategy that proves it kept its behavior. When that evidence is media your tool cannot upload to the host, place a clear placeholder in the description and hand the final file path to the human. Name material verification gaps and why. Checks that passed get one line after that evidence; CI shows each one's result. A failing check outside the change gets one line that says where else it fails. Long output goes in a collapsed `<details>` block, with the decisive lines outside it.
 5. **Left out and why.** Include only what the decider would expect this change to cover and it does not, each with its reason and follow-up issue.
 
 Name things the way the product and the architecture name them: screens, commands, tools, components, and data. A function, file, or type name enters only when the decider needs it to decide, and then with what it does.

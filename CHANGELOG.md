@@ -2,6 +2,7 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `5.1.1`: `deliver`'s builder and `pr-description` (beta) prove each example with a distinguishing observation, one that would look different had the change failed, taken from where the outcome shows: the decisive lines of a request log or run for behavior behind the screen, a screenshot for a state on screen, and video only for motion or a sequence of screens, recorded as one full run with the time of each example instead of one video per example. A screenshot that would look the same with the change broken stays out of the pull request.
 - `5.1.0`:
   - `strategic-programming` judges every candidate piece and fix by probability, impact, and cost together, taking the product's current stage into account (such as pre-production).
   - `refine` and `deliver` apply that filter across reviews and cause grouping so low-probability, cosmetic, self-healing, or unobserved issues stay out of blockers and questions. The orchestrator owns technical decisions and approves protection tests on its own, asking the human only for agreed behavior/scope changes, overrides of explicit human decisions, or one-way doors. Documentation wording tweaks and approved protection tests no longer trigger new `refine` rounds.

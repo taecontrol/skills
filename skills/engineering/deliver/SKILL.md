@@ -31,7 +31,7 @@ Questions reach the human from the builder's stops and from `refine`'s human dec
 
 ## Report
 
-End with a report to the human, in their language, in your final message rather than the pull request: the pull request and its check state, how each example is proven (showing final videos or screenshots directly), every deviation from the spec with its reason, the decisions you and the agents made on your own, each question with its answer or left open, and `refine`'s report.
+End with a report to the human, in their language, in your final message rather than the pull request: the pull request and its check state, how each example is proven, with its evidence shown directly, every deviation from the spec with its reason, the decisions you and the agents made on your own, each question with its answer or left open, and `refine`'s report.
 
 ## Done
 
