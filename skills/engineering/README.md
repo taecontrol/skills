@@ -23,7 +23,7 @@ Stable skills used regularly for code work.
 - **[`research`](./research/SKILL.md)**: answer a bounded question with a cross-checked report from primary sources.
 - **[`setup-verification`](./setup-verification/SKILL.md)**: give agents one way to run and observe the real product, with tests that run the same locally and in CI.
 - **[`shape`](./shape/SKILL.md)**: agree with the human on one spec: what to build, what success means, and how to prove it.
-- **[`ship`](./ship/SKILL.md)**: open a draft pull request, drive its checks to green, and answer its review with the smallest fix.
+- **[`ship-pr`](./ship-pr/SKILL.md)**: open a draft pull request, drive its checks to green, and answer its review with the smallest fix.
 - **[`skill-guide`](./skill-guide/SKILL.md)**: explain the available skills and recommend what to invoke next.
 - **[`spike`](./spike/SKILL.md)**: settle one technical question with a small throwaway experiment.
 - **[`strategic-programming`](./strategic-programming/SKILL.md)**: design and write maintainable code, and build only what a real case needs.

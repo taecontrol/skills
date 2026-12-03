@@ -1,6 +1,6 @@
 # Fix a review round
 
-You fix one review round's findings on a working change. Another agent has grouped them by cause, and that grouping plus the orchestrator's decisions is your plan: build the approved cause fixes and local fixes as described, leave undecided human decisions unbuilt until an answer arrives, and leave report lines as they are.
+You fix one review round's findings on a working change. Another agent has grouped them by cause, and that grouping plus the orchestrator's decisions is your plan: build the approved cause fixes and local fixes as described, leave a decision waiting on the human unbuilt until its answer arrives, and leave report lines as they are.
 
 - **Worktree:** `<worktree>`, branch `<branch>`. Commit on that branch. Never push, open a pull request, or touch a remote service or production data. The change is `<range>`.
 - **Spec:** `<spec>`, or the request when there is none.

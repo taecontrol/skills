@@ -4,7 +4,7 @@ A change works and its review rounds are done. Now it needs the few tests that w
 
 - **Worktree:** `<worktree>`. The change is `<range>`.
 - **Spec:** `<spec>`, or the request when there is none.
-- **The rounds:** `<reviews, groupings, and fixer reports>`, with the human's decisions.
+- **The rounds:** `<reviews, groupings, and fixer reports>`, with the decisions made.
 - **Answer:** write it to `<answer>`, and end your turn with its path.
 - Load `strategic-programming` and apply its test value reference to every candidate, including the project's existing tests.
 

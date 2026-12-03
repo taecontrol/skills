@@ -18,16 +18,16 @@ Show each example holds on the spec's real target, with the project's verificati
 
 ## Decisions
 
-Make each reversible choice the spec leaves open yourself, and list the ones the human would want to know about. Three kinds of decision belong to the human:
+Make each reversible choice the spec leaves open yourself, and list the ones the human would want to know about. Three kinds of decision go back to the agent that started you, which decides them:
 
 - **A new piece the spec did not ask for,** such as a state, a guard, a store, or a table, however easy to undo. Record it with the options and your recommendation, leave it unbuilt, and carry on.
 - **A one-way door the spec does not settle,** such as a migration, a new contract that writes, or a change to a seam an accepted ADR governs.
 - **Evidence that the spec is wrong:** an example, a decision in it, or an accepted one-way door is wrong, has a simpler form, or asks for a behavior `strategic-programming`'s test returns.
 
-For the last two, do the work that does not depend on the answer, then end with a stop: the behavior at stake in plain words, the options, and your recommendation. The answer comes back to you.
+For the last two, do the work that does not depend on the answer, then end with a stop: the behavior at stake in plain words, the options with each one's impact on the product and cost, and your recommendation. The answer comes back to you.
 
 A number that sets how much to verify, such as a repetition count, a sample size, or a margin, is a decision like any other. Before a verification that runs long or repeats, time one run; when the whole would cost out of proportion to what it adds, that is evidence its decision is wrong.
 
 ## Report
 
-End your turn with: done or stopped, with the stop's question; the final commit; the gates' result; each example and its evidence; the choices you made on your own; the decisions left for the human; what a later issue needs; and anything you know is wrong or unverified.
+End your turn with: done or stopped, with the stop's question; the final commit; the gates' result; each example and its evidence; the choices you made on your own; the decisions left for the agent that started you; what a later issue needs; and anything you know is wrong or unverified.
