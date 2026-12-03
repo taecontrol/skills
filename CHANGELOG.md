@@ -2,6 +2,7 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `7.0.0`: `walkthrough` renders one short page of about 300 words with three sections: what is being built and for whom, where it fits and why now, and one visual of how it works. The owner read only those parts. The other chapters repeated decisions they had already made while shaping. When the change has screens, the page shows screenshots from the prototype or the product where they answer a question, and the agent picks the visuals that make the design clear fastest. The examples, decisions, and terms tabs, the chapter rail, and the popovers are gone from the template, and `references/page.md` is removed. Open choices, and `shape`'s items to keep or cut, go in the message that presents the page. `architect` puts what lost and why in that message too.
 - `6.0.0`:
   - Renames `ship` to `ship-pr`. Claude Code ships its own `/ship` command and skips a custom skill with that name, so `deliver`, `bug-hunt`, `prune`, and `setup-verification` were not loading it. No alias.
   - `deliver` runs on its own from the accepted spec to the pull request. The orchestrator makes every decision from the builder and from `refine` by probability, impact, and cost, records it for the report, and stops for the human only on a decision with high product impact that is costly to resolve after merging. With no models named, it chooses them, says which, and starts.

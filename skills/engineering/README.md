@@ -27,5 +27,5 @@ Stable skills used regularly for code work.
 - **[`skill-guide`](./skill-guide/SKILL.md)**: explain the available skills and recommend what to invoke next.
 - **[`spike`](./spike/SKILL.md)**: settle one technical question with a small throwaway experiment.
 - **[`strategic-programming`](./strategic-programming/SKILL.md)**: design and write maintainable code, and build only what a real case needs.
-- **[`walkthrough`](./walkthrough/SKILL.md)**: render a design as a visual page the human reads before accepting it.
+- **[`walkthrough`](./walkthrough/SKILL.md)**: render a short page that brings the human back to a design before they accept it: what is built, where it fits, and how it works.
 - **[`why`](./why/SKILL.md)**: recover why code or a decision has its current shape, from its history.
