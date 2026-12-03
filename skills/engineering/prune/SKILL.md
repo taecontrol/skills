@@ -67,10 +67,10 @@ Report:
 - retained candidates that looked removable, and the contract each one guards;
 - every mutation, with its target and result;
 - product defects, each with its control and repaired run;
-- stale coding standards or agent instructions found, as candidates for `coding-standards` or `agents-md`;
+- stale coding standards, or stale agent instructions for `agents-md`;
 - what was not run, and why.
 
-A junk pattern that recurs across the scope is evidence for `refine`'s Protect step: name it, so `retro` or a separately authorized change can act on it.
+A junk pattern that recurs across the scope is evidence for `refine`'s Protect step. Name it so a later change can act on it.
 
 ## Boundaries
 

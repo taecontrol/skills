@@ -2,6 +2,9 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `8.0.0`:
+  - Promotes `issue`, `pr-description`, and `pr-review` to `skills/engineering`, and `writing-for-people` to `skills/productivity`.
+  - Removes `coding-standards`, `retro`, `setup-verification`, and `skill-guide`, with no replacement. `garden`, `prune`, `shape`, and `pr-review` drop their references to them.
 - `7.0.0`:
   - `walkthrough` renders one short page of about 300 words with three sections: what is being built and for whom, where it fits and why now, and one visual of how it works. The owner read only those parts. The other chapters repeated decisions they had already made while shaping. When the change has screens, the page shows screenshots from the prototype or the product where they answer a question, and the agent picks the visuals that make the design clear fastest. The examples, decisions, and terms tabs, the chapter rail, and the popovers are gone from the template, and `references/page.md` is removed. Open choices, and `shape`'s items to keep or cut, go in the message that presents the page. `architect` puts what lost and why in that message too.
   - `pr-description` (beta) uploads an image or video through a signed-in browser tab when the CLI or API cannot, instead of leaving a placeholder for the human, with the steps in `references/upload-media.md`. `pr-review` (beta) comments and `issue` (beta) follow it.

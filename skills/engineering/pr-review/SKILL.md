@@ -53,7 +53,7 @@ Show the human the summary as the confirming agent wrote it, with its images and
 
 When this skill reviewed the pull request before, pin the new head, update the context, and review what changed since: the fix commits and the code they reach, with a fresh reviewer for each area the fixes touch. Give the confirming agent the earlier summary and notes too.
 
-When a human review arrives after this one and raises a real problem this one missed, name the step that let it through, such as a decision missing from the context, a flow nobody used, or a suspect dropped on a reason nobody checked, and take it to `retro`.
+When a human review arrives after this one and raises a real problem this one missed, name the step that let it through, such as a decision missing from the context, a flow nobody used, or a suspect dropped on a reason nobody checked.
 
 ## Boundaries
 

@@ -31,7 +31,6 @@ Adapted substantially:
 - `skills/engineering/diagnosing-bugs/SKILL.md` — graduated diagnosis-only loop with artifact-based evidence and no source-specific routing.
 - `skills/engineering/research/SKILL.md` — parallel independent research and cross-checked synthesis.
 - `skills/engineering/prototype/SKILL.md` — UI exploration through isolated parallel candidates and an independent judge, plus a routed Logic mode.
-- `skills/engineering/retro/SKILL.md` — evidence-backed portable retrospectives with temporary artifacts and no automatic workflow mutations.
 - `skills/engineering/prototype/references/logic.md` — logic-mode shareable HTML demo, adapted from `skills/engineering/prototype/LOGIC.md` at revision `c55ee46073ed923f86ce59a5eb3b6d895095d1b7`, with a single default direction, grounding, self-run check, and the local production boundary.
 
 Informs, without reusing text: `skills/engineering/garden/SKILL.md` (architecture lens after `improve-codebase-architecture`) `skills/engineering/ship/SKILL.md` (description as evidence, after `pr`), and `skills/engineering/bug-hunt/SKILL.md` (issues written for an agent to pick up, after `triage/AGENT-BRIEF.md` at revision `49dd158d1076134a641b33efb035946536778336`).
@@ -52,7 +51,7 @@ Adapted substantially:
 
 - `skills/engineering/diagnosing-bugs/SKILL.md` — matching-surface reproduction and live or fixed runtime-evidence paths.
 
-Informs, without reusing text: `skills/engineering/setup-verification/SKILL.md` (a project-local verification capability, after `create-verification-skill`), `skills/engineering/garden/SKILL.md` (structural fixes ranked from unrepresentable state to standards, after `principle-encode-lessons-in-structure`), `skills/engineering/ship/SKILL.md` (description as a briefing, after `opening-a-pr`), and `skills/engineering/bug-hunt/SKILL.md` (no fix without a confirmed reproduction, deference to an existing fix or owner, regression leads, and unguessed issue titles, after the Benny automation's `reproduce-and-fix-issues` and `triage-issue-reports` at revision `ccb5507cec1546dc88135c1139c811e6c59115ba`).
+Informs, without reusing text: `skills/engineering/garden/SKILL.md` (structural fixes ranked from unrepresentable state to standards, after `principle-encode-lessons-in-structure`), `skills/engineering/ship/SKILL.md` (description as a briefing, after `opening-a-pr`), and `skills/engineering/bug-hunt/SKILL.md` (no fix without a confirmed reproduction, deference to an existing fix or owner, regression leads, and unguessed issue titles, after the Benny automation's `reproduce-and-fix-issues` and `triage-issue-reports` at revision `ccb5507cec1546dc88135c1139c811e6c59115ba`).
 
 Copyright (c) 2026 Lauren Tan
 
