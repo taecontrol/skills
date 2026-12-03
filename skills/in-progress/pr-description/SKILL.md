@@ -5,7 +5,7 @@ description: "Write or rewrite a pull request's title and description, then have
 
 # PR description
 
-The reader is the **decider**, the teammate who decides whether the change merges. They know the product and the architecture, not the code, and took no part in the work. They read the description to check that the change solves the right problem and that it works; the diff carries the code. They skim, so the description is short: about 200 words outside its screenshots and collapsed blocks, each sentence one they would miss. Every claim in it is one they could check. Before you publish it, a fresh agent that saw none of the work verifies it.
+The reader is the **decider**, the teammate who decides whether the change merges. They know the product and the architecture, not the code, and took no part in the work. They read the description to check that the change solves the right problem and that it works; the diff carries the code. They skim, so the description is short: about 200 words outside its screenshots and collapsed blocks, and every sentence is one they would miss without it. Every claim in it is one they could check. Before you publish it, a fresh agent that saw none of the work verifies it.
 
 ## 1. Gather
 

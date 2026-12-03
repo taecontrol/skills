@@ -14,7 +14,7 @@ Reviewers reported suspects on a pull request. You are the second opinion: repro
 
 A suspect is a **problem** when you reproduced it on the head and hold proof a person can check without running anything: a video or screenshot for anything on screen, and for behavior behind it the decisive lines of a run, before and after when it compares. Record each problem's proof yourself, or reuse a reviewer's after you reproduced it.
 
-Drop every other suspect, with its reason: you could not reproduce it, a guard stops it, the context records it as decided and nothing contradicts that decision, it is improbable by `strategic-programming`'s live test, or only a production rollout or a platform outside the product's stage produces it. A suspect you could prove only by reading the code is dropped too, with the run that would prove it.
+Drop every other suspect, with its reason: you could not reproduce it, a guard stops it, the context records it as decided and nothing contradicts that decision, it is improbable by `strategic-programming`'s live test, or only a production rollout or a platform outside the product's stage produces it. Drop a suspect you could prove only by reading the code too, and name the run that would prove it.
 
 ## 2. Group by cause
 

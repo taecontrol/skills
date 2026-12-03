@@ -20,7 +20,7 @@ Your inputs are the worktree, the spec or the request when there is none, the di
 
 Only live blockers start another round, up to three in all. Its review covers the range of the previous round's fixes and the code they reach: a fix is new code no review has seen. Give its cause agent the earlier rounds' groupings too, so a blocker still waiting on a decision stays open until it is fixed or decided. When a review finds no blocker, have its fixes made, run the gates, and protect the change.
 
-A sound spec and a sound delivery converge within three rounds. When the third review still finds a live blocker, decide each one as `deliver`'s Decisions section says: a stop when it meets that section's bar, otherwise a fix the fixer makes and proves on the running product without another review, or a report line. Then protect the change, and the skill that ran `refine` goes on. Report each of these blockers, as fixed after the last review or left as is, and what let it through, such as a guarantee never written, a link missing from its path, a missing example, a wrong decision, or a gap in the environment.
+A sound spec and a sound delivery converge within three rounds. When the third review still finds a live blocker, decide each one as `deliver`'s Decisions section says. Below that section's stop bar, a blocker becomes a fix the fixer makes and proves on the running product without another review, or a report line. Then protect the change, and the skill that ran `refine` goes on. Report each of these blockers, as fixed after the last review or left as is, and what let it through, such as a guarantee never written, a link missing from its path, a missing example, a wrong decision, or a gap in the environment.
 
 ## Protect
 

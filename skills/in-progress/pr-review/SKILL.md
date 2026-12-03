@@ -5,7 +5,7 @@ description: "Review a pull request before its human reviewer does, with fresh a
 
 # PR review
 
-Find the real problems a pull request brings before its human reviewer does, and give the human who asked a report they can decide from on the first read: what is wrong in plain words, how bad it is, and **proof** they can see without running anything, such as a video, a screenshot, or a before and after. A problem without that proof is not in the report. You **orchestrate**: fresh agents review and confirm, and you carry their output between them as written, without your summary and without a remedy of your own. Each agent's brief is a template in `references/` with its `<placeholders>` filled in. That brief is all the agent knows.
+Find the real problems a pull request brings before its human reviewer does, and give the human who asked a report they can decide from on the first read. For each problem it says what is wrong in plain words and how bad it is, and shows **proof** they can see without running anything, such as a video, a screenshot, or a before and after. The report holds only problems with that proof. You **orchestrate**: fresh agents review and confirm, and you carry their output between them as written, without your summary and without a remedy of your own. Each agent's brief is a template in `references/` with its `<placeholders>` filled in. That brief is all the agent knows.
 
 **Trust the author's decisions, and verify the behavior.** The author knows why a choice was made and what the owner decided, so every agent reads the record of those decisions before it judges a choice. What to change is for the author.
 
