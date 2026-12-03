@@ -58,7 +58,7 @@ When a human review arrives after this one and raises a real problem this one mi
 ## Boundaries
 
 - The review is read-only: the reviewed branch and its pull request stay as they are.
-- Post comments only when the user asks, in the project's language, with the problems the user picks. Write them for a teammate who will investigate with their own agent: the observable problem and its proof, with no code details, opinions, or fixes. Approval and change requests belong to a person.
+- Post comments only when the user asks, in the project's language, with the problems the user picks. Write them for a teammate who will investigate with their own agent: the observable problem and its proof, with its media uploaded as `pr-description` describes, and with no code details, opinions, or fixes. Approval and change requests belong to a person.
 
 ## Done
 

@@ -37,6 +37,6 @@ Cut what it lists under 2 and 3, and fix the issue where its understanding diffe
 
 ## 3. Publish
 
-Show the human the draft, then create the issue from a file, such as `gh issue create --body-file`, with the project's labels.
+Show the human the draft, then create the issue from a file, such as `gh issue create --body-file`, with the project's labels. Upload any image or video in it as `pr-description` describes.
 
 Done when the issue shows the verified text.
