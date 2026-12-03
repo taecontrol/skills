@@ -17,7 +17,6 @@ Pick the lens the user names, or the one with the strongest signal:
 - **Consistency:** deviations from the project's agent instructions and coding standards, the same mechanism implemented several ways, the same defect fixed in more than one feature, dead code and leftovers.
 - **Performance:** product budgets and the work behind them, such as round trips, queries, bundle size, and renders, measured before and after.
 - **Tests:** run `prune`.
-- **Verification:** run `setup-verification`.
 
 ## Process
 

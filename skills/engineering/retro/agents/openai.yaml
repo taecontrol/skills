@@ -1,6 +1,0 @@
-interface:
-  display_name: "Retro"
-  short_description: "Learn from a run without changing the workflow"
-
-policy:
-  allow_implicit_invocation: false
