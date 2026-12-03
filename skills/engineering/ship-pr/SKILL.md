@@ -1,9 +1,9 @@
 ---
-name: ship
+name: ship-pr
 description: "Publish finished work as a pull request and drive its CI checks to green. Use when work is ready for review, or when asked to open a PR, make its checks pass, or answer its review."
 ---
 
-# Ship
+# Ship PR
 
 A pull request is ready when the human can merge it without asking anything. Green checks in CI, not on this machine, are the bar.
 
@@ -25,7 +25,7 @@ When a failure needs something you cannot get, such as a secret, infrastructure 
 
 ## Answer a review
 
-A review round adds only what closes its blocking items, whether a person or a review bot raised them. Give each one in a live case the smallest fix that closes it at every site of the same mechanism, and answer an improbable one with its line, as `strategic-programming` defines both. Choose the fixes as `refine`'s Causes step does: give the blocking items together to a fresh agent with its [causes](../refine/references/causes.md) brief, with each fix the reviewer proposed among the options it compares, and fix from its grouping. A note the reviewer marked as not blocking, or a change the review did not ask for, stays out unless the human asks for it. Tell the human which notes you left out. Before the human asks for another review, run `pr-review` again on the new head, close its concerns the same way, put its questions to the human, drive the checks to green again, and bring the description up to date.
+A review round adds only what closes its blocking items, whether a person or a review bot raised them. Give each one in a live case the smallest fix that closes it at every site of the same mechanism, and answer an improbable one with its line, as `strategic-programming` defines both. Choose the fixes as `refine`'s Causes step does: give the blocking items together to a fresh agent with its [causes](../refine/references/causes.md) brief, with each fix the reviewer proposed among the options it compares, and fix from its grouping. A note the reviewer marked as not blocking, or a change the review did not ask for, stays out unless the human asks for it. Tell the human which notes you left out. Before the human asks for another review, run `pr-review` again on the new head, close its problems the same way, settle its questions as `deliver`'s Decisions section says, drive the checks to green again, and bring the description up to date.
 
 ## Done
 

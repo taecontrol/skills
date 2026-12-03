@@ -1,5 +1,5 @@
 interface:
-  display_name: "Ship"
+  display_name: "Ship PR"
   short_description: "Open a pull request and drive its checks to green"
 
 policy:

@@ -74,7 +74,7 @@ A junk pattern that recurs across the scope is evidence for `refine`'s Protect s
 
 ## Boundaries
 
-- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship`. Merging belongs to the human.
+- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`. Merging belongs to the human.
 - Edit only the scope's tests, checks, test support, and the production code they unlock, plus the defect repairs above.
 
 ## Done

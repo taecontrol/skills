@@ -16,8 +16,8 @@ Make the mechanical parts deterministic, as scripts and commands in the reposito
 3. **Make launch and control deterministic.** One command starts an isolated instance with known data and a health check, on ports and paths that cannot collide with another worktree, and cleans up after itself.
 4. **Match CI.** Tests run in CI on the same runtime, browser, and platforms as locally. Where they cannot match, say how the difference is covered.
 5. **Keep it fast.** Measure the suites; parallelize, share setup, and test below the UI what does not need the UI. A slow suite is a cost every delivery pays.
-6. **Write it down.** Through `agents-md`, point the project's agent instructions to the verification scripts and when to use each, where tests live, how to drive and observe the UI, and what a ready pull request means for this project when it differs from `ship`.
-7. **Prove it.** Run one real journey end to end locally, then in CI through `ship`, and show the result.
+6. **Write it down.** Through `agents-md`, point the project's agent instructions to the verification scripts and when to use each, where tests live, how to drive and observe the UI, and what a ready pull request means for this project when it differs from `ship-pr`.
+7. **Prove it.** Run one real journey end to end locally, then in CI through `ship-pr`, and show the result.
 
 ## Done
 

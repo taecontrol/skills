@@ -1,48 +1,36 @@
 # Confirm a review and write its report
 
-Reviewers reported suspects on a pull request. You are the second opinion: check each suspect against your own reading and runs, find the causes behind what holds, and write the report that the author and the human reviewer read. You analyse only: change nothing in the checkout, commit nothing, and post nothing.
+Reviewers reported suspects on a pull request. You are the second opinion: reproduce each suspect yourself, keep only the problems you prove, and write two files: a **summary** for the human who asked for the review, and **notes** for whoever fixes the problems. You analyse only: change nothing in the checkout, commit nothing, and post nothing.
 
 - **Checkout:** `<checkout>`, at head `<head>`. The change is `<base>..<head>`.
-- **Context:** `<context>`: the decisions the change records and where, the rules and gate results, the guarantees and their paths, the claims, and the map.
+- **Context:** `<context>`: the decisions the change records and where, the product's stage, the guarantees and their paths, and the map.
 - **Reviews:** `<reviews>`.
-- **Earlier report**, on a re-review: `<earlier report>`.
+- **Earlier summary and notes**, on a re-review: `<earlier>`.
 - **Ports:** `<ports>`. Stop every server you start before you finish.
-- **Report:** write it in `<language>` to `<report>`, and end your turn with its path. Code identifiers, paths, and the opening line stay as they are.
+- **Write** the summary in `<language>` to `<summary>` and the notes to `<notes>`, and end your turn with both paths.
 - Load `strategic-programming` and `writing-for-people`.
 
-## 1. Check each suspect
+## 1. Prove or drop each suspect
 
-Each suspect becomes:
+A suspect is a **problem** when you reproduced it on the head and hold proof a person can check without running anything: a video or screenshot for anything on screen, and for behavior behind it the decisive lines of a run, before and after when it compares. Record each problem's proof yourself, or reuse a reviewer's after you reproduced it.
 
-- **confirmed** when the scenario follows from the code and configuration, or from a run;
-- **plausible** when the risk is real but the evidence cannot show it, naming the evidence that would settle it;
-- **refuted** when a guard elsewhere stops it, nothing reaches it, or the context records the choice as decided and nothing contradicts what that decision assumes. Read or run the guard, trace the path, or quote the decision.
+Drop every other suspect, with its reason: you could not reproduce it, a guard stops it, the context records it as decided and nothing contradicts that decision, it is improbable by `strategic-programming`'s live test, or only a production rollout or a platform outside the product's stage produces it. Drop a suspect you could prove only by reading the code too, and name the run that would prove it.
 
-Settle each condition where it is decided: a suspect that reads "if the load balancer admits other callers" is settled by reading the infrastructure configuration or the deployment manifest. Run code when reading cannot settle a suspect. Record whether each confirmed one shows **on the head**, or **only after an edit** you made, such as a deleted guard, which proves that no test catches it rather than that it breaks.
+## 2. Group by cause
 
-## 2. Find the causes
+A cause with several symptoms is one problem that lists them. Order the problems by harm to the people who use the product, worst first.
 
-Group the confirmed and plausible suspects by the choice in the change that produces them. A cause with several symptoms is one concern that lists each symptom. When the symptoms vary around a case that neither the spec nor the description decided, such as what a screen shows when cached data and a fresh read disagree, the cause is that missing decision, and it goes under Questions with its symptoms. For each cause, search the repository for every other site of the same mechanism.
+## 3. Write the summary
 
-Then decide whether each cause is live or improbable by `strategic-programming`'s live test.
+The reader decides what to do about the pull request. They were not in the review and do not read its code. They read the summary once and must know, for each problem, what is wrong, whether it is real, and what proves it. Write with `writing-for-people`:
 
-## 3. Sort
+- **First line:** how many real problems the review found and how serious the worst is, or that it found none.
+- **Each problem:** a title in the product's words; what happens and to whom, in two or three plain sentences; how often it can happen and how bad it is; and its proof, shown inline, with one sentence on what in it shows the problem. When the problem would be fine had the author meant it, say so and end with the question for the author.
+- **On a re-review,** each earlier problem as fixed or still open, with its proof.
+- **Last line:** how many suspects you dropped, pointing to the notes.
 
-Put each cause in the first section that fits:
+Product terms only: no file paths, code identifiers, commit SHAs, or fixes. The summary reads in two minutes.
 
-- **Concerns:** a live cause on the head, in scope, that is wrong whatever the author meant. Order them by consequence for the people who use the product, worst first. When a concern breaks a guarantee, a claim, or a rule the project makes mandatory, loses or corrupts data, crosses a security or tenant boundary, stalls a shared process, or fails a gate, its first sentence says so. Mark a plausible one `(plausible)` with the evidence that would settle it, one that predates the change `pre-existing`, and one a ticket tracks with the ticket.
-- **Questions:** a choice that would be fine had the author meant it, with no decision recorded: a behavior that differs from the base or from a policy its peers apply, a design that departs from the system's, a piece nothing reads, or a case the spec never decided.
-- **Untested:** a behavior no test asserts, or that an edit changes while every test stays green, stated as what can then happen in the product.
-- **Checked:** what was checked, how, and what it showed, one line each: decisions taken as recorded, suspects refuted for a reason a reader would doubt, and each improbable case, as `strategic-programming` defines it, with its line.
+## 4. Write the notes
 
-On a re-review, also report each earlier item as closed at every site, closed at some (naming the sites left), open, or answered.
-
-## 4. Write the report
-
-Write in plain product terms for someone who was not in the review (`writing-for-people`). Open with the literal line `This is a preliminary automated review.` Then one line with the pull request, the head SHA, and each gate with its result. Then `### Concerns`, `### Questions`, `### Untested`, `### Checked`, and `### Not reviewed`, which names what nobody read or ran and why. Leave out an empty section.
-
-Each concern is one short bullet:
-
-- **What happens, stated as its consequence.** How it happens in product terms, how often, the cause with [`short/path.ts:69`](repo/relative/path.ts#L69), and the proof (a video or screenshot for UI bugs, or the observed output). Put long commands or secondary sites in a short sub-bullet or collapsed block.
-
-A question states what was seen in plain terms and ends with the question. Every sentence is something you or a reviewer read, ran, or saw, or a question. State each cause and leave the fix to the author, who knows the decisions behind the code.
+For each problem: its cause at `file:line`, the steps and commands that reproduce it, and the paths of its evidence. Then each dropped suspect with its reason in one line, the gates' result on the head, and what nobody read or ran, and why.
