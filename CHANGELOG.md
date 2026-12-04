@@ -9,7 +9,7 @@ Newest first. "Beta" means the skill is in `skills/in-progress`.
   - `refine` runs one open review with two parallel focused critics on another model (boundaries and data, sessions and recovery), lets the author fix and add regression tests directly without stacking state, and closes with one bounded re-check. Removes `references/causes.md`, `references/fixer.md`, `references/protection.md`, and the 3-round open review loop.
   - `strategic-programming` replaces the unbounded network-fault clause with recovery by re-reading authoritative server state (showing unconfirmed if the follow-up read also fails), adds the No stacking state rule, keeps reads read-only, enforces ownership on every write path including conflicts, and defines the harm list as non-dismissible without refuting evidence or explicit human approval.
   - `architect` drops the mandatory complete-outcome-set proof clause on its reversibility gate, and `ship-pr` answers review comments directly at the cause instead of re-launching `refine`.
-  - `evals/` adds the five-run replay on `taecontrol/os#36` that validated these changes.
+  - `evals/` adds the five-run replay on `taecontrol/os#36` and held-out validation on `despensa-compras` and `despensa-precios` that shaped these changes.
 - `8.0.0`:
   - Promotes `issue`, `pr-description`, and `pr-review` to `skills/engineering`, and `writing-for-people` to `skills/productivity`.
   - Removes `coding-standards`, `retro`, `setup-verification`, and `skill-guide`, with no replacement. `garden`, `prune`, `shape`, and `pr-review` drop their references to them.

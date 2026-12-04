@@ -15,7 +15,7 @@ If the request came from `shape`, use that short agreement as your contract. If 
 
 ## 2. Build and prove
 
-Read the affected code, project `AGENTS.md`, coding standards, and gates before designing. Place each invariant at its simplest authoritative owner (for example, handling cleanup in the server transaction rather than orchestrating timers in the client).
+Read the affected code (including sibling screens and shared client caches, stores, or router schemas), project `AGENTS.md`, coding standards, and gates before designing. Place each invariant at its simplest authoritative owner (for example, handling cleanup in the server transaction rather than orchestrating timers in the client), and never reuse an existing cache key or store slot with a different data shape.
 
 When the change adds or alters persisted data, a write contract, or an authority boundary that did not go through `architect`, run one lightweight **pre-code design check** before writing code:
 1. Write a 10-line design sketch covering: schema and unique keys (extending existing identity or authority tables rather than inventing parallel ones when possible), every write and conflict path with its ownership rule, confirmation that reads stay read-only, every existing codebase path that ends authority or invalidates these records (including concurrent writes racing with revocation), and how external calls fail without blocking unrelated actions or requiring client choreography.
@@ -24,7 +24,7 @@ When the change adds or alters persisted data, a write contract, or an authority
 
 Build the simplest working slice and commit cleanly as you go. Keep durable rationale in ADRs (`adr`) or project docs when the change creates one.
 
-Prove each agreed example on the running product (browser, CLI, API, or database) with a **distinguishing observation** that would look different if the behavior were broken: decisive log lines, HTTP responses, or screenshots. Keep throwaway verification scripts out of version control. Run any background server with a time limit so a hung process fails fast.
+Prove every clause of every agreed example (including cancel or discard paths, empty states, and accepted URL or input forms) on the running product at your **final commit** with a **distinguishing observation** that would look different if the behavior were broken: decisive log lines, HTTP responses, or screenshots. Never silently drop or reinterpret a clause of an accepted spec, never cite an earlier commit as final proof, and for UI checks verify that every affected control stays visible and clickable inside the viewport rather than clipped off-screen. Keep throwaway verification scripts out of version control. Run any background server with a time limit so a hung process fails fast.
 
 Done when every agreed example has observed proof on the running product and the project's gates pass.
 
