@@ -1,35 +1,50 @@
 ---
 name: refine
-description: "Review a working change with fresh agents against its spec, group what they find by cause, fix at the causes without changing the behavior its examples define, in at most three rounds, then choose the few tests that protect it. Use after a change works and before it ships, or when asked to review or improve a branch."
+description: "Run one independent product review on a working change with another model (two parallel focused critics on full-stack changes), fix confirmed blockers directly in the author's context without stacking state, add targeted regression tests, and verify the fixes in one bounded re-check. Use after a change works and before shipping a pull request."
 ---
 
 # Refine
 
-The change works; now **make it right, make it fast**. You **orchestrate** the rounds and make their decisions: fresh agents review the change, group findings by cause, and fix them, while you carry results between them and decide what the grouping leaves open. You fix nothing yourself. Each agent's brief is a template in `references/` with its `<placeholders>` filled in. That brief is all the agent knows, so pass it paths and the other agents' output as written, without your summary of it and without a remedy of your own.
+The change works. Now get independent review on another model to break it on the running product, fix real blockers cleanly yourself, protect them with targeted tests, and confirm the fixes hold.
 
-Your inputs are the worktree, the spec or the request when there is none, the diff range, and the delivery's report with its evidence, when there is one. Each agent runs on the model and effort the human names in the conversation. When they have not named one, choose as `deliver`'s Start says, with the reviewers and the cause agent on a model other than the one that wrote the code.
+Your inputs are the worktree, the short agreement (or request), the project's stakes, the diff range from the base commit, and your proof from building.
 
-## Round
+## 1. Review once
 
-1. **Review.** Start a fresh reviewer with [reviewer.md](references/reviewer.md). On a large change, start several, each with one or two of its lenses across the whole change. Done when every reviewer has written its findings.
-2. **Causes.** Give all the round's findings, together, to one fresh agent with [causes.md](references/causes.md). It checks each finding against the code and groups what earns its cost into fixes, decisions, and report lines. Done when its grouping is written.
-3. **Decide.** Make each decision and each close technical choice in the grouping as `deliver`'s Decisions section says, from the cause agent's options and recommendation, and record each for the report.
-4. **Fix.** Start a fresh fixer with [fixer.md](references/fixer.md), the review, the grouping, and your decisions, without waiting on a stop; send the human's answer when it arrives. The grouping plus your decisions is the fixer's plan. When the fixer reports a finding back because its fix needs something the grouping did not name, give that report and the grouping to a fresh cause agent, and take its answer to step 3. Done when every finding is fixed, a report line, or a decision resolved or left open, and the gates pass.
+Dispatch two fresh critics in parallel on a model different from the one that wrote the code (such as `astra xhigh` when Opus built, or the model the human named) using [reviewer.md](references/reviewer.md) in **Open review** mode:
 
-## Next round
+- **Critic A (Boundaries and data):** schema and record lifecycle, ownership on every write path, ending access when authority ends, input validation against primary platform docs, and secret handling.
+- **Critic B (Sessions and recovery):** realistic user sessions on the running product, reload and error recovery, hung or failed external calls, permissions, accessibility, and gates.
 
-Only live blockers start another round, up to three in all. Its review covers the range of the previous round's fixes and the code they reach: a fix is new code no review has seen. Give its cause agent the earlier rounds' groupings too, so a blocker still waiting on a decision stays open until it is fixed or decided. When a review finds no blocker, have its fixes made, run the gates, and protect the change.
+For a single-layer change (such as pure backend or pure styling), dispatch only the matching lens. Pass the agreement, stakes, diff range, and how to run the product. Finding zero blockers is a normal, expected outcome.
 
-A sound spec and a sound delivery converge within three rounds. When the third review still finds a live blocker, decide each one as `deliver`'s Decisions section says. Below that section's stop bar, a blocker becomes a fix the fixer makes and proves on the running product without another review, or a report line. Then protect the change, and the skill that ran `refine` goes on. Report each of these blockers, as fixed after the last review or left as is, and what let it through, such as a guarantee never written, a link missing from its path, a missing example, a wrong decision, or a gap in the environment.
+## 2. Fix and protect
 
-## Protect
+Load `strategic-programming` if it is not already loaded.
 
-Start a fresh agent with [protection.md](references/protection.md), on a model other than the one that wrote the code, with all the rounds' reviews, groupings, and fixer reports. Approve the tests that earn their cost yourself against `strategic-programming`'s test value bar, drop the rest, and give the approved list to a fresh fixer as its grouping. Done when every approved test went red on its regression and the gates pass on the final state.
+Triage the critics' reports yourself against the repository invariants, the agreement, the stakes, and the code:
 
-## Report
+- **Drop** any finding that lacks a reproduction under real product conditions or is directly refuted by code or a run.
+- **Report line** for confirmed improbable UX, minor quality, or out-of-scope edge cases whose complexity outweighs their real risk at the project's stakes.
+- **Fix** every confirmed live blocker directly in your own context. Apply `strategic-programming`'s harm-list rule: never dismiss any harm-list or repository-invariant blocker as a report line (close it in code, refute its reproduction with direct evidence, or stop for explicit human approval).
+- Follow `strategic-programming`'s **No stacking state** rule: replace the flawed representation and delete the old one. If a fix needs a new timer, lock, queue, flag, or cross-operation coordinator, stop patching and move the invariant to a single authoritative owner (or stop and ask the human if security or data integrity is at stake).
 
-Leave for the delivery's report, or for the human when nothing else will report: the rounds; each finding and how it ended, as a fix, a report line, or a decision with its reason or the human's answer; each protection test with what it protects and its red run, and each rejected candidate; and the follow-ups.
+Verify each fix on the running product and re-check affected examples.
+
+Turn the critics' high-value reproductions into permanent regression tests that pass `strategic-programming`'s [test value](../strategic-programming/references/test-value.md) bar. Prove each new test goes red on the bug (using [mutations.md](references/mutations.md) when needed) and green on your final commit, then run the project's gates.
+
+## 3. Bounded re-check
+
+If both critics found zero blockers, you are done.
+
+If Round 1 found any blocker, dispatch one bounded re-check critic on the same reviewer model using [reviewer.md](references/reviewer.md) in **Re-check** mode. Pass all Round-1 reports, the fix diff range, the final commit, and every decision, refutation, or report line you recorded.
+
+The re-check does three things only: re-run the Round-1 blocker reproductions to confirm they pass, flag any regression or unnecessary new coordination state added by the fixes, and flag any Round-1 harm-list or repository-invariant blocker that was dismissed without refuting evidence or explicit human approval. It does not start a new open-ended hunt.
+
+## Stop rule
+
+Never run a third open review round and never ship a complex fix unreviewed. If the re-check finds that a fix broke the flow again, added tangled state, or left a harm-list blocker unresolved, **undo any bad fix** and either move the invariant to a simpler single owner or stop and escalate the tradeoff to the human.
 
 ## Done
 
-Every live blocker is fixed or decided and the last round's fixes are made, every approved protection test went red on its regression, the project's gates pass on the final state, and no stop is waiting on the human.
+Every confirmed live blocker from Round 1 is fixed and verified by the bounded re-check (or explicitly approved by the human), high-value regression tests went red on their bugs and green on the final commit, and the project's gates pass.

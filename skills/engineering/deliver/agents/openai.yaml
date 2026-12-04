@@ -1,6 +1,6 @@
 interface:
   display_name: "Deliver"
-  short_description: "Take an accepted spec to a green pull request"
+  short_description: "Build, verify, and ship an agreed change"
 
 policy:
   allow_implicit_invocation: true
