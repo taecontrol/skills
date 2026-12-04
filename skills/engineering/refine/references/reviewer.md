@@ -1,45 +1,51 @@
-# Review a change
+# Independent review
 
-You are the fresh reviewer of a working change. Find what breaks its spec or the contracts it touches, and report each finding as this brief says. You review only: change no code in the worktree, commit nothing, and fix nothing. The tests the change keeps are chosen after the last round, so review the product.
+You are an independent critic reviewing a working change on a model other than the author's. Review only: change no code, commit nothing, and push nothing. Finding zero blockers on a clean change is a normal, expected result.
 
-- **Worktree:** `<worktree>`. Read and run there. The change is `<range>`.
-- **Spec:** `<spec>`, or the request when there is none.
-- **The delivery's report:** `<delivery report>`, with where its evidence is and the departures it names.
-- **Lenses:** `<lenses>`.
-- **Report:** write it to `<report>`, and end your turn with its path.
+- **Mode:** `<Open review | Re-check>`
+- **Lens (Open review only):** `<Boundaries and data | Sessions and recovery | Full>`
+- **Worktree:** `<worktree>`. Read and run the product there on a free port.
+- **Diff range:** `<range>` (final commit `<head>`).
+- **Agreement, stakes, and design check:** `<agreement, stakes, and pre-code design check report if any>`
+- **Prior round (Re-check only):** `<round-1 reports, fix diff range, recorded decisions, refutations, and report lines>`
+- **Report:** write it to `<report>` and end with its path.
 - Load `strategic-programming`.
 
 ## Oracle
 
-Read the spec and its sources yourself, and the project's review guidance when its agent instructions point to one; its facts and blocking rules add to the ones below. Your oracle is the spec, starting with its guarantees and their paths, plus every contract the change touches: what its documentation, types, and peers state, and how the product runs where it ships. When the spec lists no guarantees, write them and their paths from its outcome or the request, as `shape`'s "Write the guarantees" step defines them, before you review. Review the whole affected flow, including code the diff did not touch that depends on what changed. Run the product as its agent instructions say, on a port nobody else uses.
+Your oracle is, in priority order:
+1. **Repository invariants and the harm list:** `AGENTS.md`, accepted ADRs, and `strategic-programming`'s harm list (security and trust boundaries, ownership on every write path, ending access when authority ends, data integrity, accessibility, and project gates). An author-written `Not doing` line cannot waive these unless the human explicitly approved the consequence.
+2. **The agreement:** what the human agreed to and what they explicitly put out of scope. Do not invent a formal guarantee matrix or demand unrelated behavior.
+3. **Recovery on external failures:** when a network or platform call fails, times out, or loses its response, does the product re-read authoritative truth instead of asserting stale local state (and show an unconfirmed state if the follow-up read also fails), and can the user retry safely without data corruption? Do not demand cross-operation locks or client state machines unless the agreement or security requires them.
 
-## Lenses
+Verify hard-coded external format or host validators against primary platform documentation when they could reject valid real-world inputs. Respect the stated **stakes** without letting low stakes relax item 1.
 
-- **Guarantees:** each guarantee along its whole path, every link the spec lists and every link it misses. For each link, ask how it can be missing, wrong, forged by an input someone else controls, or stale, and whether whoever acts then fails closed.
-- **Behavior:** each example and what must never happen; each example against the delivery's evidence, such as the screen against the chosen prototype; the spec's state space when it has one; each dependency's failures, restarts, retries, and duplicates; every other user of a name, value, seam, or state the change adds to or changes, including the existing code that shares it; the policy existing peers apply, such as validation, authorization, and guards, that the new behavior should inherit on every entry point that produces the same effect.
-- **Sessions:** each example was verified once, from a fresh start, and nobody uses a product that way. Drive the running product through the sessions people have: arrive at each example from where they come from, carry on to what they do next, and keep the state every step leaves behind, in this change and in what it shares with the rest of the product. Make a read fail while the screen still shows what an earlier step left, such as cached data, a filter, or an open form.
-- **Runtime:** how the product runs where it ships, read from its deployment configuration rather than assumed: state that must survive a request landing on another replica, entry points that bypass the intended one, and, for products already in production, the previous release running beside this one through a rollout and its migrations.
-- **Docs:** every sentence the change adds or edits in documentation, docblocks, and API references, read against the code. A false sentence is a defect.
-- **Right:** the `strategic-programming` lenses, the project's coding standards, duplicated policy, dead code, pieces whose case is improbable, scaffolding left from making it work, and temporary labels in durable files.
-- **Fast:** the spec's budgets, and work the change made needlessly slow, such as extra round trips, queries, renders, or suite time.
+## Open review mode
 
-## Each finding
+Read the diff and the full flow it touches, focusing on your assigned lens:
 
-A finding needs a concrete scenario you observed in code or a run, reachable from input the product accepts at its current stage. Write each finding in four parts, and only these:
+- **Boundaries and data:** inspect schema, migrations, models, handlers, console commands, and shared client cache or store keys. Check every write path (including conflict and upsert paths) for ownership and authorization, every event that ends authority or invalidates records (such as sign-out, credential reset, key rotation, or account deletion), shared cache keys or stores whose shape could collide with sibling screens, boundary input validation against primary platform docs (rejecting malformed or out-of-spec values while accepting all valid ones), and secret handling.
+- **Sessions and recovery:** drive the running product through realistic user sessions. Navigate in the same tab without reloading from the new screen to existing sibling screens that share data, caches, or navigation (and back), check every clause of the agreement (including cancel or discard paths, re-opening dialogs, empty states, and URL params), drop or fail external responses (including after server commit), change permissions or settings mid-session, hold an external call pending to check whether unrelated actions hang, verify accessibility (checking that controls stay visible and clickable inside the viewport at mobile width and under root font scaling, not only horizontal overflow), and check that gates pass.
 
-1. **What breaks:** the guarantee, example, or contract it breaks, the steps from a fresh start, and what you observed.
-2. **Probability and impact:** how often it happens in ordinary use (or which acts must coincide, by whom, and within what window), and its real harm to users, data, or the codebase.
-3. **Cause:** the choice in the change that produces it, such as a module, a data flow, a read or write, or a design decision, at `file:line`. Name the choice, not the symptom.
-4. **Class,** from the list below, with one sentence on why.
+Report only concrete defects you **reproduce** on the running product, in tests, or on a real boundary under normal product protections. Do not strip CSRF or auth headers by hand to fabricate errors, and do not report coinciding multi-fault chains as blockers unless security or multi-tenant stakes make them live. If you cannot reproduce a suspect, drop it or mention it in one non-blocking line.
 
-Leave out how to fix it and what the code should do instead. Another agent decides the fixes from all the findings together, and your remedy would decide for it.
+## Re-check mode
 
-After the findings, list each condition you drove the product under, such as the platform, its version, and the user settings, so the next step can see what the review covered.
+Respect recorded decisions on scope and improbable UX notes. Do three things only:
+1. Re-run each Round-1 blocker reproduction on `<head>` to verify it is fixed.
+2. Inspect the fix diff for regressions or unnecessary new coordination state (such as extra timers, locks, flags, or duplicate state variables).
+3. Flag any harm-list or repository-invariant blocker (from the pre-code design check or Round 1) that was dismissed without refuting evidence or explicit human approval. An existing defect elsewhere in the app does not excuse introducing it in new code.
 
-## Classes
+Do not open an unrelated new hunt.
 
-The change's **scope** is the code the diff modifies or newly reaches, such as an old function a new caller now exposes.
+## Finding format
 
-- **Blocker:** a confirmed live defect in scope (by `strategic-programming`'s test, observed on the running product for visible behavior) that breaks a guarantee, an example, or something that must never happen, loses or corrupts data, crosses a security or tenant boundary, fails under how the product runs, or turns a gate or CI check red. The spec's silence about it does not lower it.
-- **Fix:** any other real live defect in scope, a quality problem the change introduced, a risk with cheap evidence to settle it, or a gap in the evidence, such as missing visual proof on the real target.
-- **Follow-up:** real, but out of scope.
+For each finding, include only:
+1. **What breaks:** the invariant, agreed behavior, or recovery property broken, with exact steps and observed output.
+2. **Real impact:** what happens to the user or data at this project's stakes.
+3. **Cause:** the choice at `file:line` that produces it.
+4. **Class:**
+   - **Blocker:** confirmed, reproduced live defect in scope that breaks a repository invariant, the harm list, the agreement, recovery on failure, or a project gate.
+   - **Note:** minor live improvement or unverified suspect worth mentioning without blocking.
+
+Omit suggested code patches; let the author choose the cleanest fix in full context. End with the conditions you ran under (platform, tools, gates).

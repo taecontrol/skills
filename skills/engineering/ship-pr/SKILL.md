@@ -1,32 +1,32 @@
 ---
 name: ship-pr
-description: "Publish finished work as a pull request and drive its CI checks to green. Use when work is ready for review, or when asked to open a PR, make its checks pass, or answer its review."
+description: "Publish finished work as a draft pull request, drive its CI checks to green, and answer review comments cleanly. Use when work is ready for review, or when asked to open a PR, make its checks pass, or answer its review."
 ---
 
 # Ship PR
 
-A pull request is ready when the human can merge it without asking anything. Green checks in CI, not on this machine, are the bar.
+A pull request is ready when the human can merge it without asking anything. Green checks in CI, not only on this machine, are the bar.
 
 ## Prepare
 
-The branch holds only durable work: temporary artifacts such as specs, prototypes, and reports stay out of it. When the work came from a spec, check that what must outlive it is in the change, not only in the spec. Bring the branch up to date with its base, and rerun the project's gates when that changed anything.
+Keep only durable work on the branch: specs, prototypes, throwaway scripts, and reports stay out of version control. Bring the branch up to date with its base, and rerun local gates if that changed anything.
 
 ## Open
 
-Push the branch and open the pull request as a draft against its base, with the title and description written by `pr-description`, whatever the size of the change. It stays a draft: the human marks it ready for review once they have looked at it.
+Push the branch and open a draft pull request against its base with `pr-description`. Leave it as a draft so the human marks it ready once they look at it.
 
 ## Drive checks to green
 
-Watch every CI check until it finishes. For each failure, find why it fails in CI when it passed locally, such as a different platform, browser, path, timeout, or concurrency, fix the cause, and push again. A check that passes only on a retry is flaky, not green: diagnose it with `diagnosing-bugs`. Make checks pass by fixing code, tests, or configuration; disabling a check or weakening a test to get green does not count. When a failure is outside the change, show that it fails on the base too, say so in the pull request, and find or open its issue so the next delivery inherits the diagnosis. When a fix changes what the description says, update the description with `pr-description`.
+Watch every CI check until it finishes. For each failure, find why it fails in CI when it passed locally, fix the cause, and push again. A check that passes only on retry is flaky, not green: diagnose it with `diagnosing-bugs`. Never weaken a test or disable a check to pass. If a failure exists on base too, prove it, note it in the pull request, and link or open its issue. Update the description with `pr-description` when a fix changes behavior.
 
-A review bot that runs on the pull request counts as a check. Before anyone is asked for review, its review of the head is in, and each finding it marks blocking is fixed, or answered on the pull request: with the evidence that refutes it, or as improbable with what happens when it occurs. When the bot reviews only pull requests marked ready, say so in your report: the human marks it ready, waits for the bot, and brings its blocking findings back here before asking a teammate.
+A review bot on the pull request counts as a check. Fix each blocking finding on the head, or answer it on the pull request with refuting evidence or its one-line improbable note. If the bot runs only once the pull request is marked ready, say so in your report.
 
-When a failure needs something you cannot get, such as a secret, infrastructure access, or a human decision, stop and name it.
+Stop and ask the human when a failure needs something you cannot obtain, such as a secret, infrastructure access, or a product decision.
 
 ## Answer a review
 
-A review round adds only what closes its blocking items, whether a person or a review bot raised them. Give each one in a live case the smallest fix that closes it at every site of the same mechanism, and answer an improbable one with its line, as `strategic-programming` defines both. Choose the fixes as `refine`'s Causes step does: give the blocking items together to a fresh agent with its [causes](../refine/references/causes.md) brief, with each fix the reviewer proposed among the options it compares, and fix from its grouping. A note the reviewer marked as not blocking, or a change the review did not ask for, stays out unless the human asks for it. Tell the human which notes you left out. Before the human asks for another review, run `pr-review` again on the new head, close its problems the same way, settle its questions as `deliver`'s Decisions section says, drive the checks to green again, and bring the description up to date.
+Load `strategic-programming`. Change only what closes blocking items raised by a person or review bot. Fix each live blocker directly at its cause in your own context without stacking state, and answer improbable items with a one-line note. Leave non-blocking notes out unless the human asks for them, and list what you left out. Verify your fixes on the running product, drive CI checks back to green, and update the description if behavior changed.
 
 ## Done
 
-Every CI check is green, each blocking finding a review bot left on the head is fixed or answered, or your report names the bot review still to come, the description matches the final state, and the draft pull request is ready to merge once the human marks it ready for review. The human marks it ready and merges.
+Every CI check is green, blocking bot findings on the head are fixed or answered (or noted as pending ready-for-review), the description matches the final commit, and the draft pull request is ready for the human to review and merge.
