@@ -2,6 +2,11 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `9.1.0`:
+  - `garden` now requires proof for every scan lead before keeping it: measurements or live callers for drift and performance, and a red reproduction checked against ADRs and `strategic-programming`'s live-case bar for suspected bugs or contract gaps. Unproved, ADR-matching, or improbable leads are dropped in the report instead of filed as issues.
+  - `garden` replaces step 6 ("File the rest") with a separate draft pull request off the same base for proven live behavior, contract, or ADR changes (including proven pre-existing bugs exposed by `prune` or `refine`), updates `ship` to `ship-pr`, and opens no issues.
+  - `prune` treats verification or build configuration that produces false greens or false reds as a verification defect repaired in its own commit with a control run, applies the same red-reproduction and live-case bar to unrelated product discrepancies (fixed in a separate draft pull request or handed to `garden`), opens no issues, and drops stale references to `coding-standards` and `refine`'s removed Protect step.
+  - `ship-pr` links an existing issue for a proven base failure instead of opening a new one, and `bug-hunt` drops its stale pointer to suspected bugs `garden` filed.
 - `9.0.0`:
   - Replaces the multi-round spec and review relay in `shape`, `deliver`, `refine`, `architect`, `strategic-programming`, and `ship-pr` with a shorter single-author workflow (about 53% fewer words across the workflow core).
   - `shape` aligns in one short chat message of about 300 words (outcome, stakes, 5 to 8 observable examples, one-way doors, and what is out of scope) without prescribing internal mechanisms. Removes the 4-column guarantee table, mandatory state-space enumeration, iterative spec gap-review rounds, and `templates/spec.md`.

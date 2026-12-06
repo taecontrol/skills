@@ -18,7 +18,7 @@ A **check** is a lint or type rule, an architectural test, or a script or step i
 ## Baseline
 
 1. Resolve the scope: the module, package, subsystem, or kind of check the user names. Without one, take the area with the strongest signal, such as the slowest or intermittent suites, test code growing faster than the production code it covers, or checks added since the area was last pruned, and state the choice.
-2. Read root and scoped agent instructions, coding standards, gate configuration, and CI routing.
+2. Read root and scoped agent instructions, gate configuration, and CI routing.
 3. At a pinned revision, record the scope's test and support line counts, the result and duration of each suite, and each check. List baseline failures separately: they are possible product bugs, not stale tests.
 
 Done when every test file and check in scope has a recorded baseline.
@@ -44,7 +44,9 @@ Done when every declaration and check in scope has a mark and an evidence line, 
 
 Work in the current worktree, one coherent owner boundary per commit, following the repository's commit convention. Carry each `C` assertion into its keeper before deleting the original. Delete the unlocked seams and dead code without leaving aliases. Serialize edits to shared harnesses and support files. Update CI routing, test inventories, and size baselines the moves affect. Add no replacement test that restates the implementation it replaces.
 
-A baseline failure that survives into a keeper is a product defect. Diagnose it under `diagnosing-bugs` and repair it at its owner in its own commit, with a control run that reverts the repair and shows the old behavior. Report unrelated product discrepancies instead of repairing them.
+A baseline failure that survives into a keeper is a product defect; a verification or build configuration that produces false greens or false reds is a verification defect. Diagnose each under `diagnosing-bugs` and repair it at its owner in its own commit, with a control run showing the old failure and a run proving the repair.
+
+For any unrelated product discrepancy noticed along the way, prove it **red** on the running product and apply `strategic-programming`'s live-case bar. Drop unproved or improbable leads with a one-line note in the report. Fix proven live defects in a separate draft pull request via `refine` and `ship-pr` when running alone, or hand their reproductions to `garden` when running inside it.
 
 After each lane, run its keepers and sibling suites; after the last, run the affected project gates against the final state.
 
@@ -66,17 +68,15 @@ Report:
 - test, support, and production line counts and suite durations, baseline against final, production counted separately;
 - retained candidates that looked removable, and the contract each one guards;
 - every mutation, with its target and result;
-- product defects, each with its control and repaired run;
-- stale coding standards, or stale agent instructions for `agents-md`;
+- product and verification defects repaired, each with its control and repaired run, any separate draft pull request, and any dropped leads;
+- stale agent instructions for `agents-md`;
 - what was not run, and why.
-
-A junk pattern that recurs across the scope is evidence for `refine`'s Protect step. Name it so a later change can act on it.
 
 ## Boundaries
 
 - Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`. Merging belongs to the human.
-- Edit only the scope's tests, checks, test support, and the production code they unlock, plus the defect repairs above.
+- Edit only the scope's tests, checks, test support, verification config, and the production code they unlock, plus the defect repairs above. Open no issues.
 
 ## Done
 
-Every section's criterion holds, the affected gates pass on the final state, a lone run's pull request has green checks, every baseline failure is repaired with a control or reported, and the report separates production from test changes.
+Every section's criterion holds, the affected gates pass on the final state, and the report separates production from test changes. Every baseline or verification defect is repaired with a control run, every proven live unrelated defect is fixed in a separate draft pull request or handed to `garden`, a lone run's pull request has green checks, and no issues were opened.

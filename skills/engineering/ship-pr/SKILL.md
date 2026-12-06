@@ -17,7 +17,7 @@ Push the branch and open a draft pull request against its base with `pr-descript
 
 ## Drive checks to green
 
-Watch every CI check until it finishes. For each failure, find why it fails in CI when it passed locally, fix the cause, and push again. A check that passes only on retry is flaky, not green: diagnose it with `diagnosing-bugs`. Never weaken a test or disable a check to pass. If a failure exists on base too, prove it, note it in the pull request, and link or open its issue. Update the description with `pr-description` when a fix changes behavior.
+Watch every CI check until it finishes. For each failure, find why it fails in CI when it passed locally, fix the cause, and push again. A check that passes only on retry is flaky, not green: diagnose it with `diagnosing-bugs`. Never weaken a test or disable a check to pass. If a failure exists on base too, prove it, note it in the pull request and your report, and link any existing issue. Update the description with `pr-description` when a fix changes behavior.
 
 A review bot on the pull request counts as a check. Fix each blocking finding on the head, or answer it on the pull request with refuting evidence or its one-line improbable note. If the bot runs only once the pull request is marked ready, say so in your report.
 
