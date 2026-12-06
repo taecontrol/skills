@@ -12,7 +12,7 @@ Write the report in the user's active language, and pull requests and issues in 
 
 ## 1. Scope
 
-Hunt the area the user names; otherwise, the whole project. Split a scope larger than one reader can hold into **lanes** along owner boundaries, each read by a fresh read-only agent, and point each lane first at its strongest signals: suspected bugs `garden` filed, churn hot spots in history, fixes that came back, code merged without tests, skipped or intermittent tests, `TODO` and `FIXME` notes, and errors the project's logs expose. Every issue and pull request a hunt opens carries the `bug-hunt` label, created when the project lacks it, so earlier hunts show where they looked. State the scope and its lanes, and pin the revision.
+Hunt the area the user names; otherwise, the whole project. Split a scope larger than one reader can hold into **lanes** along owner boundaries, each read by a fresh read-only agent, and point each lane first at its strongest signals: churn hot spots in history, fixes that came back, code merged without tests, skipped or intermittent tests, `TODO` and `FIXME` notes, and errors the project's logs expose. Every issue and pull request a hunt opens carries the `bug-hunt` label, created when the project lacks it, so earlier hunts show where they looked. State the scope and its lanes, and pin the revision.
 
 ## 2. Hunt
 
