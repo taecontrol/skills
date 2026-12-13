@@ -1,0 +1,6 @@
+interface:
+  display_name: "Debate"
+  short_description: "Settle disputed points of a proposal with proof"
+
+policy:
+  allow_implicit_invocation: true

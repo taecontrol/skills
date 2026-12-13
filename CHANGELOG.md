@@ -2,6 +2,7 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `9.2.0`: adds `debate` (beta), which agents also load when a critic, a review, or a reviewer's comment contradicts the author's proposal. A fresh critic on another model raises the points against a proposal, or takes the objections that already exist; the author answers each with proof marked `run`, `read`, or `inferred`; the critic agrees, counters with new proof, or holds its point; a point settles on agreement, with a run when the behavior can be run, and is stuck when held or still open after three replies. The human gets the stuck points and the decisions that are theirs only after the replies are in, with the cost of each option measured or read. Each point ends as changed, defended, accepted cost, follow-up, or open, recorded where the proposal's decisions live.
 - `9.1.0`:
   - `garden` now requires proof for every scan lead before keeping it: measurements or live callers for drift and performance, and a red reproduction checked against ADRs and `strategic-programming`'s live-case bar for suspected bugs or contract gaps. Unproved, ADR-matching, or improbable leads are dropped in the report instead of filed as issues.
   - `garden` replaces step 6 ("File the rest") with a separate draft pull request off the same base for proven live behavior, contract, or ADR changes (including proven pre-existing bugs exposed by `prune` or `refine`), updates `ship` to `ship-pr`, and opens no issues.
