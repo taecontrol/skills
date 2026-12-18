@@ -15,7 +15,7 @@ Maintain one concise project brief that helps an agent understand what the proje
 4. **Identify operational scars.** Retain only concrete guidance supported by an existing accepted instruction, an explicit human decision, or a demonstrated recurring agent failure. Inspect conversation or harness history only when the user authorizes that source and scope. A one-off mistake or hypothetical risk is not enough.
 5. **Choose the right owner.** Keep project-compass prose and operational guidance here only when they should shape an agent during active work. Route without modifying other material:
    - machine-checkable behavior belongs in executable configuration or CI;
-   - reviewer-judged project rules belong in the canonical coding-standards source;
+   - reviewer-judged project rules belong in the project's written coding standards, when it has them;
    - feature requirements and implementation state belong in temporary work artifacts;
    - architecture, domain meaning, and durable decision rationale belong in their maintained sources, with a short conditional pointer here only when an agent must consult them.
 6. **Propose the smallest artifact or delta.** Explain what each retained passage changes in agent behavior and why this file is its best owner. Prefer a short natural project letter for the compass and direct instructions with safe alternatives for operational scars. Delete stale, duplicated, generic, speculative, or now-enforced guidance. Do not imitate another author's voice or force a template.
