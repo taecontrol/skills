@@ -29,8 +29,8 @@ Pick the lens the user names, or the one with the strongest signal:
 
 ## Report
 
-End with the area and why, each draft pull request and its check state, each cause fixed with its proof, each dropped lead and why, and what was not run.
+End with the area and why, each pull request with its state and checks, each cause fixed with its proof, each dropped lead and why, and what was not run.
 
 ## Done
 
-Every live behavior-preserving cause is fixed in a draft pull request with green checks and unchanged behavior. Every proven live behavior change is fixed in a separate draft pull request with green checks and red-then-green proof. Unproved or improbable leads are dropped in the report, no issues were opened, and the report is delivered.
+Every live behavior-preserving cause is fixed in a pull request with green checks and unchanged behavior. Every proven live behavior change is fixed in a separate pull request with green checks and red-then-green proof. Unproved or improbable leads are dropped in the report, no issues were opened, and the report is delivered.

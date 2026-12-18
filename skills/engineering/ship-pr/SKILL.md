@@ -29,13 +29,13 @@ Load `strategic-programming`. Change only what closes blocking items raised by a
 
 ## Merge
 
-Who merges this pull request, and so who marks it ready, comes from the first of these that covers merging:
+Find who merges this pull request, and so who marks it ready:
 
-1. the repository's `RISK.md`;
-2. the project's other rules, such as its `AGENTS.md`;
-3. when neither does, the human.
+1. When the repository has a `RISK.md`, it decides.
+2. Otherwise, the project's other rules decide, such as its `AGENTS.md`.
+3. When the rule that decides does not let you merge this change, or no rule covers merging, the human merges.
 
-When that source lets you merge this change, first meet what it requires, such as an independent review or the owner's approval. Report anything still missing as what the merge waits on. Then mark the pull request ready, drive the checks and bots that start on ready to green, and merge it. Otherwise leave it a draft for the human.
+When the rule lets you merge this change, first meet what it requires, such as an independent review or the owner's approval. While anything is missing, the pull request stays a draft and your report names what the merge waits on. Once all of it is met, mark the pull request ready, drive the checks and bots that start on ready to green, and merge it. When the human merges, leave it a draft for them.
 
 ## Done
 
