@@ -2,6 +2,9 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `9.3.1`:
+  - `writing-for-agents` no longer tells authors to fix a rule that fails by using a stronger word, such as _relentless_ in place of _thorough_. Current models apply forceful wording beyond the case it was written for. Intensity words that do not change behaviour are now no-ops to delete, and the skill points to a completion criterion's demand for more legwork, and to a rule's reason to keep it in bounds.
+  - `bug-hunt` drops its pointer to the state space definition `strategic-programming` removed in `9.0.0`, and `agents-md` stops pointing at a "canonical coding-standards source", which read as the `coding-standards` skill removed in `8.0.0`.
 - `9.3.0`:
   - `ship-pr` gains a Merge step that says who merges the pull request and marks it ready. When the repository has a `RISK.md`, it decides; otherwise the project's other rules, such as `AGENTS.md`, decide; when the rule does not let the agent merge, or no rule covers merging, the human merges. When the agent may merge, it meets what the rule requires, keeping the draft while anything is missing, then marks the pull request ready, drives the checks that start on ready to green, and merges. Before, `ship-pr`, `bug-hunt`, `prune`, `garden`, and `adr` said the human merges in every project, which contradicted projects whose rules let the agent merge. Those skills now leave the decision to `ship-pr`, and the Done criteria and reports of `deliver`, `bug-hunt`, `garden`, and `prune` no longer require the pull request to end as a draft.
   - `refine` loads `strategic-programming` before fixing even when it is already in the conversation, so its rules are fresh at the moment of the work.
