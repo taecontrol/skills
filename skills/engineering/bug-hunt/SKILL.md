@@ -71,7 +71,7 @@ File each remaining cause as one issue with the project's bug label, written wit
 End with:
 
 - the scope, its lanes, and the revision hunted;
-- the draft pull request, its check state, and each cause it fixes;
+- the pull request, its state and checks, and each cause it fixes;
 - each issue filed or commented on;
 - suspects dropped, and why;
 - questions about intended behavior, each with the behavior in plain words and a recommendation;
@@ -81,9 +81,8 @@ A hunt that confirms nothing is a result: report where it looked.
 
 ## Boundaries
 
-- The pull request stays a draft. Marking it ready and merging it, which closes the issues it fixes, belong to the human.
 - Behavior-preserving cleanup the hunt notices belongs to `garden`; name it in the report.
 
 ## Done
 
-Every suspect is confirmed red or dropped with a reason, every confirmed cause sits in exactly one place: the draft pull request with green checks, one issue, or one comment on an existing issue or pull request, and the report is delivered.
+Every suspect is confirmed red or dropped with a reason, every confirmed cause sits in exactly one place: the pull request with green checks, one issue, or one comment on an existing issue or pull request, and the report is delivered.

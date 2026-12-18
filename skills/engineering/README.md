@@ -23,7 +23,7 @@ Stable skills used regularly for code work.
 - **[`refine`](./refine/SKILL.md)**: run one independent review with another model, fix confirmed blockers directly without stacking state, add targeted regression tests, and verify fixes in one bounded re-check.
 - **[`research`](./research/SKILL.md)**: answer a bounded question with a cross-checked report from primary sources.
 - **[`shape`](./shape/SKILL.md)**: agree with the human in one short chat message on the outcome, stakes, observable examples, and any one-way doors before coding.
-- **[`ship-pr`](./ship-pr/SKILL.md)**: open a draft pull request, drive its checks to green, and answer its review directly at the cause.
+- **[`ship-pr`](./ship-pr/SKILL.md)**: open a draft pull request, drive its checks to green, answer its review directly at the cause, and merge it when the project lets the agent.
 - **[`spike`](./spike/SKILL.md)**: settle one technical question with a small throwaway experiment.
 - **[`strategic-programming`](./strategic-programming/SKILL.md)**: design and write maintainable code, and build only what a real case needs.
 - **[`walkthrough`](./walkthrough/SKILL.md)**: render a short page that brings the human back to a design before they accept it: what is built, where it fits, and how it works.

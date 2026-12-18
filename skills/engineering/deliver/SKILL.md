@@ -44,8 +44,8 @@ Resolve reversible implementation choices locally and note important ones in you
 
 ## Report
 
-End in the user's language with: the draft pull request link and CI status, concise proof for each agreed example, what the independent review found and how each item closed, any improbable cases left as one-line notes, regression tests added with their red runs, and anything the human will verify on a real device after deploy.
+End in the user's language with: the pull request link, its CI status, and whether it merged, concise proof for each agreed example, what the independent review found and how each item closed, any improbable cases left as one-line notes, regression tests added with their red runs, and anything the human will verify on a real device after deploy.
 
 ## Done
 
-The draft pull request is open with green CI checks, every agreed example is proven on the running product, the independent review's real blockers are fixed and verified, and no open stop waits on the human.
+The pull request has green CI checks, every agreed example is proven on the running product, the independent review's real blockers are fixed and verified, and no open stop waits on the human.

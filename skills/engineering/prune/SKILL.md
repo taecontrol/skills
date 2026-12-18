@@ -68,15 +68,15 @@ Report:
 - test, support, and production line counts and suite durations, baseline against final, production counted separately;
 - retained candidates that looked removable, and the contract each one guards;
 - every mutation, with its target and result;
-- product and verification defects repaired, each with its control and repaired run, any separate draft pull request, and any dropped leads;
+- product and verification defects repaired, each with its control and repaired run, any separate pull request, and any dropped leads;
 - stale agent instructions for `agents-md`;
 - what was not run, and why.
 
 ## Boundaries
 
-- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`. Merging belongs to the human.
+- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`.
 - Edit only the scope's tests, checks, test support, verification config, and the production code they unlock, plus the defect repairs above. Open no issues.
 
 ## Done
 
-Every section's criterion holds, the affected gates pass on the final state, and the report separates production from test changes. Every baseline or verification defect is repaired with a control run, every proven live unrelated defect is fixed in a separate draft pull request or handed to `garden`, a lone run's pull request has green checks, and no issues were opened.
+Every section's criterion holds, the affected gates pass on the final state, and the report separates production from test changes. Every baseline or verification defect is repaired with a control run, every proven live unrelated defect is fixed in a separate pull request or handed to `garden`, a lone run's pull request has green checks, and no issues were opened.
