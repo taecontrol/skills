@@ -20,7 +20,7 @@ For a single-layer change (such as pure backend or pure styling), dispatch only 
 
 ## 2. Fix and protect
 
-Load `strategic-programming` if it is not already loaded.
+Load `strategic-programming`, even when it is already in this conversation.
 
 Triage the critics' reports yourself against the repository invariants, the agreement, the stakes, and the code:
 
