@@ -1,11 +1,11 @@
 ---
 name: ship-pr
-description: "Publish finished work as a draft pull request, drive its CI checks to green, and answer review comments cleanly. Use when work is ready for review, or when asked to open a PR, make its checks pass, or answer its review."
+description: "Publish finished work as a draft pull request, drive its CI checks to green, answer review comments cleanly, and merge it when the project lets the agent. Use when work is ready for review, or when asked to open a PR, make its checks pass, or answer its review."
 ---
 
 # Ship PR
 
-A pull request is ready when the human can merge it without asking anything. Green checks in CI, not only on this machine, are the bar.
+A pull request is ready when whoever merges it can do so without asking anything. Green checks in CI, not only on this machine, are the bar.
 
 ## Prepare
 
@@ -13,7 +13,7 @@ Keep only durable work on the branch: specs, prototypes, throwaway scripts, and 
 
 ## Open
 
-Push the branch and open a draft pull request against its base with `pr-description`. Leave it as a draft so the human marks it ready once they look at it.
+Push the branch and open a draft pull request against its base with `pr-description`. It stays a draft until whoever [Merge](#merge) names marks it ready.
 
 ## Drive checks to green
 
@@ -27,6 +27,16 @@ Stop and ask the human when a failure needs something you cannot obtain, such as
 
 Load `strategic-programming`. Change only what closes blocking items raised by a person or review bot. Fix each live blocker directly at its cause in your own context without stacking state, and answer improbable items with a one-line note. Leave non-blocking notes out unless the human asks for them, and list what you left out. Verify your fixes on the running product, drive CI checks back to green, and update the description if behavior changed.
 
+## Merge
+
+Who merges this pull request, and so who marks it ready, comes from the first of these that covers merging:
+
+1. the repository's `RISK.md`;
+2. the project's other rules, such as its `AGENTS.md`;
+3. when neither does, the human.
+
+When that source lets you merge this change, first meet what it requires, such as an independent review or the owner's approval. Report anything still missing as what the merge waits on. Then mark the pull request ready, drive the checks and bots that start on ready to green, and merge it. Otherwise leave it a draft for the human.
+
 ## Done
 
-Every CI check is green, blocking bot findings on the head are fixed or answered (or noted as pending ready-for-review), the description matches the final commit, and the draft pull request is ready for the human to review and merge.
+Every CI check is green, blocking bot findings on the head are fixed or answered (or noted as pending ready-for-review on a draft), the description matches the final commit, and the pull request is merged, or waits only on what [Merge](#merge) names.

@@ -81,7 +81,6 @@ A hunt that confirms nothing is a result: report where it looked.
 
 ## Boundaries
 
-- The pull request stays a draft. Marking it ready and merging it, which closes the issues it fixes, belong to the human.
 - Behavior-preserving cleanup the hunt notices belongs to `garden`; name it in the report.
 
 ## Done

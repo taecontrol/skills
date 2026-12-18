@@ -74,7 +74,7 @@ Report:
 
 ## Boundaries
 
-- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`. Merging belongs to the human.
+- Run inside another skill, such as `garden`, the commits go to that skill's branch. Run alone, finish with `ship-pr`.
 - Edit only the scope's tests, checks, test support, verification config, and the production code they unlock, plus the defect repairs above. Open no issues.
 
 ## Done

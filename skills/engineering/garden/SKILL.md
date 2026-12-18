@@ -25,7 +25,7 @@ Pick the lens the user names, or the one with the strongest signal:
 3. **Group by cause.** Many findings usually share one. For each cause choose the strongest structural fix in the order `strategic-programming` gives.
 4. **Pick.** Rank the proven causes by impact and drop any not worth their cost. Split the rest into behavior-preserving causes and behavior changes, including contract or ADR changes.
 5. **Fix behavior-preserving causes on one branch off the base, in one draft pull request,** each cause in its own commits. Behavior stays the same: when the affected code lacks tests that would catch a change, add characterization tests first. When the run also prunes, because the user asks or the tests lens leads, run `prune` in a fresh agent on its own worktree off the same base and bring its commits onto the branch. Then run `refine` and `ship-pr`. Any proven live pre-existing bug that `prune` or `refine` exposes goes to step 6.
-6. **Fix proven behavior changes in a separate draft pull request.** Off the same base, fix every proven live behavior change, each in its own commits with a regression test proven red before the fix. Update any affected ADR or doc, and give the reproduction, live-case reasoning, and tradeoffs in the pull request description. Run `refine` and `ship-pr`, leaving the pull request as a draft for the human to merge or close. Open no issues.
+6. **Fix proven behavior changes in a separate draft pull request.** Off the same base, fix every proven live behavior change, each in its own commits with a regression test proven red before the fix. Update any affected ADR or doc, and give the reproduction, live-case reasoning, and tradeoffs in the pull request description. Run `refine` and `ship-pr`. Open no issues.
 
 ## Report
 
