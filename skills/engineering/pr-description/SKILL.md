@@ -11,6 +11,8 @@ The reader is the **decider**, the teammate who decides whether the change merge
 
 Work from the final diff against the base, the issue it closes, the spec or design it follows, and evidence from the final state. Read the whole diff. Note each claim's source: a diff line, a run on the final state with its output, a person's words (attributed by role, such as "the maintainer"), or a document. A claim from an earlier run, an agent's report, or an earlier description is a **lead** until the diff or a new run backs it: when the change moved after a description was written, gather again and rewrite it whole.
 
+Keep PR screenshots and videos out of Git on every branch, including the working branch. Use only [GitHub attachments on the PR page in the browser](references/upload-media.md). If blocked, stop and notify the user in chat.
+
 ## 2. Write
 
 Title: imperative, specific, and readable on its own, in the project's convention.
@@ -19,7 +21,7 @@ The body has four short parts, under these headings or inside the project's temp
 
 1. **Problem.** One or two sentences: what was wrong or missing, for whom, and the issue it closes.
 2. **What we did.** Three to five bullets on what changes for users, operators, or the rest of the system, in the product's terms. Add what someone must do before or on merge, such as a setting or a migration. Link the spec or ADR that holds the reasoning; when the decider would expect another approach, one sentence on why not.
-3. **Evidence.** For each outcome, the one **distinguishing** observation from the final state, one that would look different had it not happened: a screenshot for a screen, the decisive lines of a run for behavior behind it, before and after for a fix, one video with the time each example appears for motion or a sequence of screens. When the CLI or API cannot upload media, upload it through the browser, as [upload-media.md](references/upload-media.md) describes. Then one line for the passing checks, and one line for each material gap in the evidence. Logs and further media go in one collapsed `<details>` block.
+3. **Evidence.** For each outcome, the one **distinguishing** observation from the final state, one that would look different had it not happened: a screenshot for a screen, the decisive lines of a run for behavior behind it, before and after for a fix, one video with the time each example appears for motion or a sequence of screens. Then one line for the passing checks, and one line for each material gap in the evidence. Logs and further media go in one collapsed `<details>` block.
 4. **Left out.** Only what the decider would expect this change to cover, and any known risk merging carries, each with its reason and follow-up issue.
 
 Name things the way the product names them. A function, file, or type name enters only when the decider needs it to decide. A detail the diff shows stays in the diff, and how the change came to be, such as review rounds and the fixes they produced, goes in your report to whoever asked for the work.
