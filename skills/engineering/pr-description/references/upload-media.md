@@ -1,8 +1,8 @@
-# Uploading media through the browser
+# Attach screenshots and videos on GitHub
 
-Use this when the CLI or API cannot attach an image or video to a pull request, issue, or comment. The platform's web page can, in a browser tab signed in as the human.
+Stop if the page won't open, you lack access, an upload fails or you cannot confirm an attachment. Give the user the page URL, what you observed and what remains pending. They may need to sign in or grant access, but do not assume the cause. Once the problem is resolved, resume in the browser at the unfinished step.
 
-1. Open the pull request or issue in the browser your harness offers, such as T3 Code's.
-2. Drop or paste the file into its comment box. When clicking the box's add-files control opens no file picker your tools can answer, add an `<input type="file">` to the page with a script, set the file on it with the browser tool's upload action, then dispatch a `paste` event carrying that file on the comment box.
-3. Wait for the platform to insert the media's link into the box, such as an `<img … src="https://github.com/user-attachments/assets/…">` tag on GitHub. Copy it, then empty the box without posting.
-4. Put the link in the description or comment through the CLI or API, such as `gh pr edit --body-file`, and check that the media shows on the page.
+1. For a new PR, keep the files local until you create a draft with the verified text. Open the PR page in the browser. For an issue, use its own page.
+2. Drop or paste each file into the comment box. If the browser tool lacks a file picker, use its upload action on an `<input type="file">` you add to the page and dispatch a `paste` event with the file on the comment box.
+3. Wait for GitHub to insert each attachment link (`https://github.com/user-attachments/assets/…`). Copy the links and remove only what you added, without posting the comment.
+4. Verify the description or comment with the links before publishing it. You can use the CLI or API for the text alone. Confirm on the page that each image loads and each video plays.

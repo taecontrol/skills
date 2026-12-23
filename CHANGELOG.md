@@ -2,6 +2,7 @@
 
 Newest first. "Beta" means the skill is in `skills/in-progress`.
 
+- `9.3.2` updates `pr-description` to keep PR screenshots and videos out of Git. Agents attach them on the GitHub PR page in the browser. If they cannot upload the files or confirm that images load and videos play, they stop and tell you in chat.
 - `9.3.1`:
   - `writing-for-agents` no longer tells authors to fix a rule that fails by using a stronger word, such as _relentless_ in place of _thorough_. Current models apply forceful wording beyond the case it was written for. Intensity words that do not change behaviour are now no-ops to delete, and the skill points to a completion criterion's demand for more legwork, and to a rule's reason to keep it in bounds.
   - `bug-hunt` drops its pointer to the state space definition `strategic-programming` removed in `9.0.0`, and `agents-md` stops pointing at a "canonical coding-standards source", which read as the `coding-standards` skill removed in `8.0.0`.
